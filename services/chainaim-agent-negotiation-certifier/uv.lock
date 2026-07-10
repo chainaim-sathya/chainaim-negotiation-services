@@ -134,9 +134,9 @@ dependencies = [
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.110" },
-    { name = "nest-core", editable = "../../../chainaim-sathya/nandatown/packages/nest-core" },
-    { name = "nest-plugins-reference", editable = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference" },
-    { name = "nest-sdk", editable = "../../../chainaim-sathya/nandatown/packages/nest-sdk" },
+    { name = "nest-core", git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-core&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator" },
+    { name = "nest-plugins-reference", git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-plugins-reference&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator" },
+    { name = "nest-sdk", git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-sdk&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator" },
     { name = "pyyaml", specifier = ">=6.0" },
     { name = "uvicorn", extras = ["standard"], specifier = ">=0.29" },
 ]
@@ -306,51 +306,30 @@ wheels = [
 [[package]]
 name = "nest-core"
 version = "0.1.4"
-source = { editable = "../../../chainaim-sathya/nandatown/packages/nest-core" }
+source = { git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-core&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator#526927bec7290fb727fc6e1aed4f1e6ca56a2d78" }
 dependencies = [
     { name = "pydantic" },
     { name = "pyyaml" },
     { name = "typer" },
 ]
 
-[package.metadata]
-requires-dist = [
-    { name = "nest-core", extras = ["plugins", "llm"], marker = "extra == 'full'", editable = "../../../chainaim-sathya/nandatown/packages/nest-core" },
-    { name = "nest-plugins-reference", marker = "extra == 'plugins'", editable = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference" },
-    { name = "nest-shell", marker = "extra == 'llm'", editable = "../../../chainaim-sathya/nandatown/packages/nest-shell" },
-    { name = "pydantic", specifier = ">=2.0" },
-    { name = "pyyaml", specifier = ">=6.0" },
-    { name = "typer", specifier = ">=0.12" },
-]
-provides-extras = ["plugins", "llm", "full"]
-
 [[package]]
 name = "nest-plugins-reference"
 version = "0.1.1"
-source = { editable = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference" }
+source = { git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-plugins-reference&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator#526927bec7290fb727fc6e1aed4f1e6ca56a2d78" }
 dependencies = [
     { name = "cryptography" },
     { name = "nest-core" },
     { name = "nest-sdk" },
 ]
 
-[package.metadata]
-requires-dist = [
-    { name = "cryptography", specifier = ">=42.0" },
-    { name = "nest-core", editable = "../../../chainaim-sathya/nandatown/packages/nest-core" },
-    { name = "nest-sdk", editable = "../../../chainaim-sathya/nandatown/packages/nest-sdk" },
-]
-
 [[package]]
 name = "nest-sdk"
 version = "0.1.0"
-source = { editable = "../../../chainaim-sathya/nandatown/packages/nest-sdk" }
+source = { git = "https://github.com/chainaim-sathya/nandatown?subdirectory=packages%2Fnest-sdk&branch=hackathon%2Fchainaim-sathya-nattr-comprehensive-negotiator#526927bec7290fb727fc6e1aed4f1e6ca56a2d78" }
 dependencies = [
     { name = "nest-core" },
 ]
-
-[package.metadata]
-requires-dist = [{ name = "nest-core", editable = "../../../chainaim-sathya/nandatown/packages/nest-core" }]
 
 [[package]]
 name = "pycparser"
