@@ -1,6 +1,6 @@
 ---
 name: chainaim-agent-negotiation-certifier
-description: Runs a multi-attribute (price / deadline / quantity / quality) negotiation between buyer and seller agents and returns a re-checkable best-deal certificate proving the settled deal sits on the feasible Pareto frontier — no possible deal beats it. Generic over N attributes (2, 3, 4).
+description: Full audit of a multi-attribute negotiation — every buyer/seller pair, all four negotiation verdicts, and each deal's frontier position and pareto-distance — as one re-checkable, hash-anchored certificate. 4-attribute (2- and 3-attribute are roadmap).
 ---
 
 # ChainAIM Agent Negotiation Certifier
@@ -24,12 +24,12 @@ GET /health
 GET /demo/negotiation?attrs=4
   Describes the server-side scenario that will run (all data is server-side).
   Example:
-    curl "http://localhost:7011/demo/negotiation?attrs=4"
+    curl "https://chainaim-negotiation-services-production.up.railway.app/demo/negotiation?attrs=4"
 
 POST /certify
   Runs the negotiation and returns the certificate. Body: {"attrs": 4}
   Example:
-    curl -s -X POST http://localhost:7011/certify -H "Content-Type: application/json" -d '{"attrs":4}'
+    curl -s -X POST https://chainaim-negotiation-services-production.up.railway.app/certify -H "Content-Type: application/json" -d '{"attrs":4}'
   Response (shape):
     {"certificate": {...}, "certificate_json": "...", "signature": null,
      "cert_trust": "hash-only", "task_id": "<sha256>",
@@ -38,7 +38,7 @@ POST /certify
 GET /cert/{task_id}
   Fetch a previously built certificate by its task_id (== provenance.trace_sha256).
   Example:
-    curl "http://localhost:7011/cert/<task_id>"
+    curl "https://chainaim-negotiation-services-production.up.railway.app/cert/<task_id>"
 
 ## How the agent should use this
 1. Call POST /certify with body {"attrs": 4}.

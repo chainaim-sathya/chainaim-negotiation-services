@@ -1,0 +1,43 @@
+---
+name: accountable-ai-agent-payments
+description: Meters agent-to-agent AI payments: pays only for responses that conform to the committed spec; looping, refused, or off-spec work isn't billed.
+---
+
+# Accountable AI-Agent Payments
+
+**Agree a quality bar up front, then pay only for the AI's output that clears it — pay for verified outcomes, not for attempts.**
+
+## The story this skill tells
+1. **The market** — many buyer/seller pairs negotiate; all land on the best-possible (Pareto) frontier, so the agreed terms are provably optimal — no pair is exploited.
+2. **The bar** — quality (`q`) is the negotiated conformance requirement: the spec the producer's output must meet.
+3. **One deal proceeds** — the agreed deal is hash-anchored and opens ONE metered settlement.
+4. **Production + verification** — the AI producer (the "harness") returns responses; the verifier checks each against the committed spec.
+5. **Payment** — a response that **matches** the spec is paid a fixed amount per verified unit; one that **doesn't** is refused and earns 0, and the remainder stays unspent.
+
+## Base URL
+https://chainaim-deal-to-settlement-production.up.railway.app
+
+## How the agent should use this
+1. `GET /demo/deal?usecase=agent_harness`
+2. Print the `display` field **verbatim** (the four-stage transcript).
+3. Then add a short **"What just happened"** section, using **only values read from the transcript** (never invent numbers), in this order:
+
+   - **The market is fair (Stage 1):** state how many buyer/seller pairs cleared and that all are `on_frontier=True` with `pareto_distance=0.0`. Say plainly: *these pairs show the negotiation is fair at scale — whatever terms are agreed are provably optimal.* Do **not** claim each pair was paid or settled; only ONE agreed deal proceeds to settlement. **On the verdicts:** the proven claim is Pareto-frontier optimality (`frontier_efficient`). The `negotiation_individually_rational: PASS` line is harness-reported and **not** independently established in this demo (reservation values aren't disclosed) — do not cite it as a guarantee.
+   - **The agreed terms:** gloss the four negotiated attributes as `p` = price tier, `d` = deadline / latency, `n` = quantity / batch size, `q` = quality (the conformance bar). Call out `q` as the accountability lever — the spec the output must clear. Do **not** call `p` the amount paid (it is a generic negotiation tier, not the settlement rate).
+   - **The bar the verifier enforces:** each response must be byte-identical to the committed artifact — required fields present and `status = answered`.
+   - **Paid or not (Stage 4):** for each unit say **PAID** (matched -> +rate) or **NOT PAID** (mismatch -> 0, with the reason, e.g. "status looping"). Finish with the tally: N paid, `settled_total` released, `remainder_unspent` left unspent.
+   - **Why this is "pay for outcomes, not tokens":** end with one line contrasting token billing, e.g. *A token-metered API would bill for all N attempts — including the looping one that produced nothing usable. Here that attempt billed 0. You pay only for verified-conformant outcomes.*
+
+## Endpoints
+| Method + path | Purpose |
+|---|---|
+| `GET /demo/deal?usecase=agent_harness` | run the full certify -> commit -> settle chain, one transcript |
+| `POST /deal` | same, body `{"usecase":"agent_harness"}` |
+| `GET /health` | liveness |
+
+## Honest scope
+- The 10 pairs demonstrate **fair negotiation at scale** (all on the frontier); they are NOT 10 separate payments. Exactly ONE agreed deal proceeds to metered settlement.
+- The transcript prints `negotiation_individually_rational: PASS`, but that is **harness-reported, not an independently established guarantee** (reservation values aren't disclosed in this demo). The proven negotiation claim is **Pareto-frontier optimality** (`frontier_efficient` / `pareto_distance`) — cite that, not IR.
+- "Clears the bar" means the response is **byte-identical to the committed spec** (required fields + `status = answered`). It does **not** yet judge semantic value-correctness or groundedness — say "conformant", not "correct/true".
+- `p` (negotiated price) is a generic tier and is **not** the amount billed; settlement meters a fixed `rate` per verified unit. Linking negotiated price to the paid rate is roadmap.
+- Settlement is hash-only (self-verifying); no attestor key needed.
