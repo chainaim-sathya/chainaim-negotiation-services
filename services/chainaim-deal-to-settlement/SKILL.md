@@ -20,7 +20,7 @@ It proves **identity + integrity + delivery**; all business judgement (invoice m
 trigger, schema) is decided upstream and frozen into the committed hash before settlement.
 
 ## Base URL
-http://localhost:7002
+http://localhost:7021
 <!-- LOCAL testing value. Swap to the hosted URL once deployed, then refresh the copy in OpenClaw. -->
 
 ## Use-case packs
@@ -74,15 +74,15 @@ public key (`GET /pubkey`) to be added to the verifier's trusted-pubkey allow-li
 
 ## Examples
 ```
-curl "http://localhost:7002/demo/deal?usecase=invoice"
-curl -s -X POST http://localhost:7002/deal -H "Content-Type: application/json" -d '{"usecase":"fx_rate"}'
-curl "http://localhost:7002/pubkey"
+curl "http://localhost:7021/demo/deal?usecase=invoice"
+curl -s -X POST http://localhost:7021/deal -H "Content-Type: application/json" -d '{"usecase":"fx_rate"}'
+curl "http://localhost:7021/pubkey"
 ```
 
 ## Configuration (flag > env > default)
 | flag | env | default | purpose |
 |---|---|---|---|
-| `--certifier-base-url` | `CERTIFIER_BASE_URL` | `http://localhost:7001` | Service A base URL |
-| `--verifier-base-url` | `VERIFIER_BASE_URL` | `http://localhost:7000` | settlement-verifier base URL |
+| `--certifier-base-url` | `CERTIFIER_BASE_URL` | `http://localhost:7011` | Service A base URL |
+| `--verifier-base-url` | `VERIFIER_BASE_URL` | `http://localhost:7016` | settlement-verifier base URL |
 | `--attestor-seed-hex` | `B_ATTESTOR_SEED_HEX` | ephemeral | stable attestor key for Category B allow-listing |
-| `--host` / `--port` | — | `0.0.0.0` / `7002` | bind address |
+| `--host` / `--port` | — | `0.0.0.0` / `7021` | bind address |

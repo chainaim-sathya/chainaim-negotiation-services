@@ -16,12 +16,12 @@ SETTLEMENT_TRUSTED_PUBKEYS allow-list (and != SETTLEMENT_PAYEE_PUBKEY).
 Base URLs for the two upstreams are explicit config (flag > env > default), so the same code
 runs locally or against hosted URLs without edits:
 
-    --certifier-base-url / CERTIFIER_BASE_URL   (default http://localhost:7001)
-    --verifier-base-url  / VERIFIER_BASE_URL    (default http://localhost:7000)
+    --certifier-base-url / CERTIFIER_BASE_URL   (default http://localhost:7011)
+    --verifier-base-url  / VERIFIER_BASE_URL    (default http://localhost:7016)
     --attestor-seed-hex  / B_ATTESTOR_SEED_HEX  (default: ephemeral key at startup)
 
 Run:
-    uv run python app.py --host 0.0.0.0 --port 7002
+    uv run python app.py --host 0.0.0.0 --port 7021
     # or point at hosted upstreams:
     uv run python app.py --certifier-base-url https://certifier.example --verifier-base-url https://verifier.example
 """
@@ -57,8 +57,8 @@ from contract import (
 
 HERE = Path(__file__).parent
 
-DEFAULT_CERTIFIER_BASE_URL = "http://localhost:7001"
-DEFAULT_VERIFIER_BASE_URL = "http://localhost:7000"
+DEFAULT_CERTIFIER_BASE_URL = "http://localhost:7011"
+DEFAULT_VERIFIER_BASE_URL = "http://localhost:7016"
 
 app = FastAPI(title="chainaim-deal-to-settlement")
 
@@ -420,7 +420,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser(description="Service B -- chainaim-deal-to-settlement")
     ap.add_argument("--host", default="0.0.0.0")
-    ap.add_argument("--port", type=int, default=7002)
+    ap.add_argument("--port", type=int, default=7021)
     ap.add_argument(
         "--certifier-base-url",
         default=None,

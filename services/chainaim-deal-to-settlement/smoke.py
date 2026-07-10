@@ -6,7 +6,7 @@ A and the verifier) to be running.
 
 Usage:
     uv run python smoke.py
-    uv run python smoke.py --base-url http://localhost:7002 --usecase invoice
+    uv run python smoke.py --base-url http://localhost:7021 --usecase invoice
     uv run python smoke.py --skip-deal          # health/pubkey/usecases only (no A/verifier needed)
 
 Exit code is non-zero if any checked step fails.
@@ -29,7 +29,7 @@ def _get(client: httpx.Client, base: str, path: str) -> dict[str, Any]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Service B smoke test")
-    ap.add_argument("--base-url", default="http://localhost:7002")
+    ap.add_argument("--base-url", default="http://localhost:7021")
     ap.add_argument("--usecase", default="invoice", help="use-case pack for the /demo/deal check")
     ap.add_argument("--attrs", type=int, default=4)
     ap.add_argument("--timeout", type=float, default=30.0)

@@ -7,7 +7,7 @@ Ed25519-signs the cert via nest_plugins_reference.trust.agent_receipts, is a lab
 hook below; it is NOT implemented in v1.)
 
 Run:
-    uv run python app.py --host 0.0.0.0 --port 8000
+    uv run python app.py --host 0.0.0.0 --port 7011
 """
 
 from __future__ import annotations
@@ -161,7 +161,7 @@ def main() -> None:
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--host", default="0.0.0.0")
-    ap.add_argument("--port", type=int, default=8000)
+    ap.add_argument("--port", type=int, default=7011)
     args = ap.parse_args()
     uvicorn.run(app, host=args.host, port=args.port)
 

@@ -12,7 +12,7 @@ The certificate's `provenance.trace_sha256` doubles as the settlement `task_id`,
 be handed to a settlement service downstream.
 
 ## Base URL
-http://localhost:8000
+http://localhost:7011
 <!-- LOCAL testing value. Swap to the Railway URL once hosted, then refresh the copy in OpenClaw. -->
 
 ## Endpoints
@@ -24,12 +24,12 @@ GET /health
 GET /demo/negotiation?attrs=4
   Describes the server-side scenario that will run (all data is server-side).
   Example:
-    curl "http://localhost:8000/demo/negotiation?attrs=4"
+    curl "http://localhost:7011/demo/negotiation?attrs=4"
 
 POST /certify
   Runs the negotiation and returns the certificate. Body: {"attrs": 4}
   Example:
-    curl -s -X POST http://localhost:8000/certify -H "Content-Type: application/json" -d '{"attrs":4}'
+    curl -s -X POST http://localhost:7011/certify -H "Content-Type: application/json" -d '{"attrs":4}'
   Response (shape):
     {"certificate": {...}, "certificate_json": "...", "signature": null,
      "cert_trust": "hash-only", "task_id": "<sha256>",
@@ -38,7 +38,7 @@ POST /certify
 GET /cert/{task_id}
   Fetch a previously built certificate by its task_id (== provenance.trace_sha256).
   Example:
-    curl "http://localhost:8000/cert/<task_id>"
+    curl "http://localhost:7011/cert/<task_id>"
 
 ## How the agent should use this
 1. Call POST /certify with body {"attrs": 4}.
