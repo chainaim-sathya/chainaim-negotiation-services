@@ -20,8 +20,8 @@ It proves **identity + integrity + delivery**; all business judgement (invoice m
 trigger, schema) is decided upstream and frozen into the committed hash before settlement.
 
 ## Base URL
-http://localhost:7021
-<!-- LOCAL testing value. Swap to the hosted URL once deployed, then refresh the copy in OpenClaw. -->
+https://chainaim-deal-to-settlement-production.up.railway.app
+<!-- Hosted on Railway (Service B). LOCAL default was http://localhost:7021. Refresh the copy in OpenClaw whenever this URL changes. -->
 
 ## Use-case packs
 
@@ -65,7 +65,7 @@ public key (`GET /pubkey`) to be added to the verifier's trusted-pubkey allow-li
 | `GET /skill.md` | this document |
 | `GET /pubkey` | B's Ed25519 delivery-attestor public key (hex); allow-list it for signed packs |
 | `GET /usecases` | list the available use-case packs |
-| `GET /demo/deal?usecase=<name>&attrs=4` | run the full certify -> commit -> settle chain, one combined `display` |
+| `GET /demo/deal?usecase=<n>&attrs=4` | run the full certify -> commit -> settle chain, one combined `display` |
 | `POST /deal` | same chain, body `{"usecase": "invoice", "attrs": 4}` |
 | `POST /settle/open` | thin pass-through to the verifier |
 | `POST /settle/advance` | thin pass-through to the verifier |
@@ -74,9 +74,9 @@ public key (`GET /pubkey`) to be added to the verifier's trusted-pubkey allow-li
 
 ## Examples
 ```
-curl "http://localhost:7021/demo/deal?usecase=invoice"
-curl -s -X POST http://localhost:7021/deal -H "Content-Type: application/json" -d '{"usecase":"fx_rate"}'
-curl "http://localhost:7021/pubkey"
+curl "https://chainaim-deal-to-settlement-production.up.railway.app/demo/deal?usecase=invoice"
+curl -s -X POST https://chainaim-deal-to-settlement-production.up.railway.app/deal -H "Content-Type: application/json" -d '{"usecase":"fx_rate"}'
+curl "https://chainaim-deal-to-settlement-production.up.railway.app/pubkey"
 ```
 
 ## Configuration (flag > env > default)
