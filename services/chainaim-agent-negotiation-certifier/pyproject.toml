@@ -1,0 +1,46 @@
+# Service A — chainaim-agent-negotiation-certifier
+#
+# Two ways to source the PR-47 negotiation code (nest-core / nest-sdk / nest-plugins-reference).
+# Exactly ONE [tool.uv.sources] block should be active at a time:
+#
+#   * LOCAL (active below)  -> editable paths to the on-disk sathya fork. Picks up UNCOMMITTED
+#                              edits instantly. Works ONLY on this machine (the fork must sit
+#                              next to this repo). Use while iterating on the fork.
+#   * GITHUB (commented)    -> the public sathya fork on GitHub. Reproducible; works on Railway,
+#                              a judge's box, anywhere. Requires the code to be committed AND
+#                              PUSHED. Use for deploy/submission.
+#
+# To switch to GitHub: comment out the three `path = ...` lines and uncomment the three
+# `git = ...` lines. Then `uv sync` again.
+[project]
+name = "chainaim-agent-negotiation-certifier"
+version = "0.1.0"
+description = "Runs an N-attribute negotiation (PR-47) and emits a re-checkable best-deal certificate."
+requires-python = ">=3.12"
+dependencies = [
+    "nest-core",
+    "nest-sdk",
+    "nest-plugins-reference",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+# --- LOCAL (active): editable paths to the on-disk sathya PR-47 fork next to this repo.
+# Relative to this pyproject: ../../../ climbs services/<svc>/ -> repo root -> FINAGENTS1,
+# then into the fork's packages.
+nest-core              = { path = "../../../chainaim-sathya/nandatown/packages/nest-core", editable = true }
+nest-sdk               = { path = "../../../chainaim-sathya/nandatown/packages/nest-sdk", editable = true }
+nest-plugins-reference = { path = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference", editable = true }
+
+# --- GITHUB (commented for now): the PUBLIC sathya PR-47 fork. Uncomment these three and comment
+# --- out the three `path = ...` lines above to build from GitHub. Prefer pinning `rev` to a
+# --- specific commit SHA (frozen, reproducible) over `branch` (moves as you push). Swap
+# --- `branch = "..."` for `rev = "<commit-sha>"` before the real deploy.
+# nest-core              = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-core", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+# nest-sdk               = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-sdk", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+# nest-plugins-reference = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-plugins-reference", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }

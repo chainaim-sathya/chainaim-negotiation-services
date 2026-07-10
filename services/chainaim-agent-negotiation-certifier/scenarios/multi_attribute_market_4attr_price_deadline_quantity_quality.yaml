@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: Apache-2.0
+# Multi-attribute negotiation market over FOUR attributes -- PRICE + DEADLINE + QUANTITY + QUALITY.
+# (Problem-07, Option D: a coarse-tier 4-attribute extension of the price+deadline+quantity demo.)
+# Copied verbatim into the service repo from chainaim-sathya/nandatown so all negotiation DATA
+# lives in chainaim-negotiation-services (the negotiation CODE is imported from the PR-47 fork).
+name: multi_attribute_market_4attr_price_deadline_quantity_quality
+description: "10 buyer/seller pairs, price+deadline+quantity+quality (all opposed, coarse ordinal tiers), ChainAim Pareto plugin (4-attr Option D)."
+
+tier: 1
+seed: 42
+
+agents:
+  count: 20
+  brain: state-machine
+  roles:
+    - name: buyer
+      count: 10
+    - name: seller
+      count: 10
+
+layers:
+  transport: in_memory
+  comms: nest_native
+  identity: did_key
+  registry: in_memory
+  auth: jwt
+  trust: score_average
+  payments: prepaid_credits
+  coordination: contract_net
+  negotiation: chainaim_neg_multi_pareto
+  memory: blackboard
+  privacy: noop
+  datafacts: datafacts_v1
+
+task:
+  type: negotiation_multi
+  config:
+    attributes: [price, deadline, quantity, quality]
+
+    price_min: 0
+    price_max: 10
+    buyer_open_price: 0
+    seller_anchor: 10
+    buyer_target: 7
+    seller_target: 5
+    price_step: 1
+
+    deadline_min: 1
+    deadline_max: 6
+    buyer_open_deadline: 6
+    naive_deadline: 3
+
+    patience: 0.9
+    max_rounds: 12
+
+    quantity_min: 0
+    quantity_max: 10
+    quantity_prefix: n
+    buyer_dir:
+      quantity: 1
+      quality: 1
+    seller_dir:
+      quantity: -1
+      quality: -1
+    buyer_w_quantity_range: [0.30, 0.40]
+    seller_w_quantity_range: [0.05, 0.12]
+    quantity_open_buyer: 10
+    quantity_open_seller: 0
+    quantity_concede: pin
+
+    quality_min: 0
+    quality_max: 5
+    quality_prefix: q
+    buyer_w_quality_range: [0.05, 0.12]
+    seller_w_quality_range: [0.30, 0.40]
+    quality_open_buyer: 5
+    quality_open_seller: 0
+    quality_concede: pin
+
+failures:
+  message_drop: 0.0
+
+duration: "ticks: 10000"
+
+metrics:
+  - success_rate
+  - mean_latency
+  - message_count
+
+output:
+  trace: ./traces/multi_attribute_market_4attr_price_deadline_quantity_quality.jsonl

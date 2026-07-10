@@ -1,0 +1,24 @@
+# Service B -- chainaim-deal-to-settlement
+#
+# The composer/orchestrator: it talks to Service A and the settlement-verifier over HTTP only and
+# shares NO code with either. So, unlike Service A, it needs NO nest-* fork and NO [tool.uv.sources]
+# block -- every dependency is a normal PyPI package. Sync it from THIS directory:
+#
+#     cd services/chainaim-deal-to-settlement
+#     uv sync
+#     uv run python app.py --host 0.0.0.0 --port 7002
+[project]
+name = "chainaim-deal-to-settlement"
+version = "0.1.0"
+description = "Composes negotiation certification -> committed-reference build -> metered settlement into one deal skill."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "cryptography>=42",
+    "pydantic>=2.6",
+]
+
+[tool.uv]
+package = false
