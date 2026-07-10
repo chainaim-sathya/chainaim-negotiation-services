@@ -135,8 +135,8 @@ def _unit_wire(ref: str, unit: usecases.Unit) -> tuple[str, str, str]:
     honest-but-wrong:     delivered != committed, intact  -> passes L2, fails L3 (identity).
     corrupt (flag):       bytes tampered in transit       -> fails L2.
     """
-    committed_obj = {"task_id": ref, **unit.committed}
-    delivered_obj = {"task_id": ref, **unit.delivered}
+    committed_obj = {**unit.committed, "task_id": ref}
+    delivered_obj = {**unit.delivered, "task_id": ref}
     committed_hash = artifact_hash(committed_obj)
     delivered_bytes = canonical_bytes(delivered_obj)
     declared_checksum = sha256_hex(delivered_bytes)  # honest checksum of the honest bytes
