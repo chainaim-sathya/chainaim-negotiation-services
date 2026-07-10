@@ -12,8 +12,8 @@ The certificate's `provenance.trace_sha256` doubles as the settlement `task_id`,
 be handed to a settlement service downstream.
 
 ## Base URL
-http://localhost:7011
-<!-- LOCAL testing value. Swap to the Railway URL once hosted, then refresh the copy in OpenClaw. -->
+https://chainaim-negotiation-services-production.up.railway.app
+<!-- Hosted on Railway (Service A). LOCAL default was http://localhost:7011. Refresh the copy in OpenClaw whenever this URL changes. -->
 
 ## Endpoints
 
