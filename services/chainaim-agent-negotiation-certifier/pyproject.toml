@@ -30,17 +30,13 @@ dependencies = [
 package = false
 
 [tool.uv.sources]
-# --- LOCAL (active): editable paths to the on-disk sathya PR-47 fork next to this repo.
-# Relative to this pyproject: ../../../ climbs services/<svc>/ -> repo root -> FINAGENTS1,
-# then into the fork's packages.
-nest-core              = { path = "../../../chainaim-sathya/nandatown/packages/nest-core", editable = true }
-nest-sdk               = { path = "../../../chainaim-sathya/nandatown/packages/nest-sdk", editable = true }
-nest-plugins-reference = { path = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference", editable = true }
+# --- LOCAL (commented): editable paths to the on-disk sathya PR-47 fork next to this repo.
+# Uncomment these three (and comment the GitHub block below) to iterate on the fork locally.
+# nest-core              = { path = "../../../chainaim-sathya/nandatown/packages/nest-core", editable = true }
+# nest-sdk               = { path = "../../../chainaim-sathya/nandatown/packages/nest-sdk", editable = true }
+# nest-plugins-reference = { path = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference", editable = true }
 
-# --- GITHUB (commented for now): the PUBLIC sathya PR-47 fork. Uncomment these three and comment
-# --- out the three `path = ...` lines above to build from GitHub. Prefer pinning `rev` to a
-# --- specific commit SHA (frozen, reproducible) over `branch` (moves as you push). Swap
-# --- `branch = "..."` for `rev = "<commit-sha>"` before the real deploy.
-# nest-core              = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-core", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
-# nest-sdk               = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-sdk", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
-# nest-plugins-reference = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-plugins-reference", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+# --- GITHUB (active): the PUBLIC sathya PR-47 fork. Reproducible; builds on Railway / any box.
+nest-core              = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-core", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+nest-sdk               = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-sdk", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+nest-plugins-reference = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-plugins-reference", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
