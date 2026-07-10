@@ -36,7 +36,10 @@ package = false
 # nest-sdk               = { path = "../../../chainaim-sathya/nandatown/packages/nest-sdk", editable = true }
 # nest-plugins-reference = { path = "../../../chainaim-sathya/nandatown/packages/nest-plugins-reference", editable = true }
 
-# --- GITHUB (active): the PUBLIC sathya PR-47 fork. Reproducible; builds on Railway / any box.
-nest-core              = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-core", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
-nest-sdk               = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-sdk", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
-nest-plugins-reference = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-plugins-reference", branch = "hackathon/chainaim-sathya-nattr-comprehensive-negotiator" }
+# --- GITHUB (active): the PUBLIC sathya PR-47 fork, PINNED to the known-good commit
+# fba906a28955a91e5ef2401238e090d05ea1a728 (tag chainaim-neg-pr47-clean-fba906a). This is the
+# version validated locally; later fork commits on the branch HEAD introduced a syntax error in
+# validators.py, so we pin the frozen rev rather than track the moving branch.
+nest-core              = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-core", rev = "fba906a28955a91e5ef2401238e090d05ea1a728" }
+nest-sdk               = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-sdk", rev = "fba906a28955a91e5ef2401238e090d05ea1a728" }
+nest-plugins-reference = { git = "https://github.com/chainaim-sathya/nandatown", subdirectory = "packages/nest-plugins-reference", rev = "fba906a28955a91e5ef2401238e090d05ea1a728" }
