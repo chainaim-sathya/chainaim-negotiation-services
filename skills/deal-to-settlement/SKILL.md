@@ -8,6 +8,8 @@ description: "Composes a best-deal negotiation certificate, committed-reference 
 The composer (PR #47 + PR #61). It runs three things end-to-end, server-side, so the agent supplies only a use-case
 name:
 
+**A** = `chainaim-agent-negotiation-certifier` · **B** = `chainaim-deal-to-settlement` (this service) · **C** = `outcome-verified-settlement-verifier` (Nisha's).
+
 1. **Certify** — calls the negotiation certifier (Service A); the certificate's `task_id`
    (`provenance.trace_sha256`) becomes the settlement deal `ref`.
 2. **Commit + build** — builds the committed reference (`{seq: sha256}`) and the per-unit

@@ -51,7 +51,7 @@ One call validates the whole skill:
 Passing this proves the core property in seconds: correctly-discounted invoices are paid, a mis-discounted line is refused, remainder unspent.
 
 ## Why this matters (contribution)
-Same composition primitive as the rest of the ChainAIM suite — a Pareto-efficient negotiation certificate whose hash *becomes* the outcome-verified settlement identity (A → B → C, one tamper-evident anchor). Agentic accounts-payable needs **proofs, not promises**: pay only for lines that provably match the committed discount math — no central arbiter, callable from a SkillMD alone.
+Same composition primitive as the rest of the ChainAIM suite — a Pareto-efficient negotiation certificate whose hash *becomes* the outcome-verified settlement identity. The chain: **A** `chainaim-agent-negotiation-certifier` → **B** `chainaim-deal-to-settlement` → **C** `outcome-verified-settlement-verifier` (Nisha's), bound by one tamper-evident anchor. Agentic accounts-payable needs **proofs, not promises**: pay only for lines that provably match the committed discount math — no central arbiter, callable from a SkillMD alone.
 
 ## Honest scope
 Correctness here means the delivered invoice **matches the committed discount math** (self-verifying, hash-only). It does not audit the underlying goods, nor external tax/legal validity.

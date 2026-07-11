@@ -24,7 +24,7 @@ https://chainaim-negotiation-services-production.up.railway.app
 
 ## What the certificate shows (in order, business-plain)
 1. **AGREED** — the exact settled terms for each pair (price / deadline / quantity / quality).
-2. **FAIR (in the Pareto sense)** — whether each deal is on the feasible frontier (`negotiation_frontier_efficient`: no feasible deal beats it). This is the certificate's headline guarantee.
+2. **EFFICIENT (on the Pareto frontier)** — whether each deal is on the feasible frontier (`negotiation_frontier_efficient`: no feasible deal beats it). This is the certificate's headline guarantee.
 3. **DISTANCE** — `pareto_distance` per pair (0 = best possible) and the mean across pairs.
 
 ## Endpoints

@@ -15,10 +15,11 @@ No keys, no input, no human step. Run the demo, self-check the deal, then print 
 **Self-check:** confirm the response's `usecase` field equals `agent_harness` before trusting any number — if it does not, stop and report (you called the wrong deal). Then print the `display` field verbatim.
 
 ## Composition — one skill, three services (A → B → C)  (PR #47 + PR #61)
+**A** = `chainaim-agent-negotiation-certifier` (also submitted as `agreed-deal-certifier`) · **B** = `chainaim-deal-to-settlement` · **C** = `outcome-verified-settlement-verifier` (Nisha's).
 Run server-side, bound by a single hash:
-- **A · negotiate + certify** — *many* buyer/seller pairs reach agreement; all land on the Pareto frontier (provably **efficient** at scale — not ten payments). Their best-deal certificate is content-addressed into a provenance hash.
-- **B · commit** — that hash *becomes* the settlement identity; one anchored deal proceeds.
-- **C · settle + verify** — an independent verifier meters payment unit-by-unit against the committed hash: conforming work paid, off-spec refused.
+- **A · `chainaim-agent-negotiation-certifier`** (negotiate + certify) — *many* buyer/seller pairs reach agreement; all land on the Pareto frontier (provably **efficient** at scale — not ten payments). Their best-deal certificate is content-addressed into a provenance hash.
+- **B · `chainaim-deal-to-settlement`** (commit) — that hash *becomes* the settlement identity; one anchored deal proceeds.
+- **C · `outcome-verified-settlement-verifier`** (settle + verify) — an independent verifier meters payment unit-by-unit against the committed hash: conforming work paid, off-spec refused.
 
 **Novelty is the wiring:** the negotiation certificate's hash *is* the settlement's identity; the conformance rule is pluggable per use-case while the settlement rail stays generic.
 
