@@ -25,7 +25,7 @@ Run server-side, bound by a single hash:
 ## The story this skill tells
 1. **The market** — many buyer/seller pairs negotiate; all land on the best-possible (Pareto) frontier, so the agreed terms are provably **Pareto-efficient** — no deal beats it for both sides.
 2. **The bar** — quality (`q`) is the negotiated conformance requirement: the spec the producer's output must meet.
-3. **One deal proceeds** — the agreed deal for a buyer-seller paid is hash-anchored and opens ONE metered settlement.
+3. **One deal proceeds** — the agreed deal for a buyer-seller pair is hash-anchored and opens ONE metered settlement.
 4. **Production + verification** — the AI producer (the "harness") returns responses; the verifier checks each against the committed spec.
 5. **Payment** — a response that **matches** the spec is paid a fixed amount per verified unit; one that **doesn't** is refused and earns 0, and the remainder stays unspent.
 
