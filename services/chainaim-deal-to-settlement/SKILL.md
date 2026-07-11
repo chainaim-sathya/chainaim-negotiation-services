@@ -1,11 +1,11 @@
 ---
 name: chainaim-deal-to-settlement
-description: Composes a negotiation best-deal certificate, a committed-reference build, and a metered outcome-verified settlement into ONE deal skill. Given a use-case name it runs the whole chain server-side (certify -> commit -> settle) and returns a single human-readable transcript proving the deal was negotiated on the Pareto frontier and then settled unit-by-unit against its committed hash.
+description: Composes a negotiation best-deal certificate, a committed-reference build, and a metered outcome-verified settlement into ONE deal skill. Given a use-case name it runs the whole chain server-side (certify -> commit -> settle) and returns a single human-readable transcript and the agreed deal then settled unit-by-unit against its committed hash.
 ---
 
 # ChainAIM Deal -> Settlement
 
-The composer. It runs three things end-to-end, server-side, so the agent supplies only a use-case
+The composer (PR #47 + PR #61). It runs three things end-to-end, server-side, so the agent supplies only a use-case
 name:
 
 1. **Certify** — calls the negotiation certifier (Service A); the certificate's `task_id`
@@ -39,9 +39,10 @@ public key (`GET /pubkey`) to be added to the verifier's trusted-pubkey allow-li
 ## How the agent should use this (observe-only — the judge supplies nothing)
 1. Call `GET /demo/deal` — no parameters needed. It defaults to the `invoice` deal and runs the
    entire flow server-side: negotiation → best-deal certificate → certificate trust → downstream
-   settlement. (Optionally pick another pack: `?usecase=fx_rate`, `?usecase=agent_harness`.)
+   settlement. (Optionally pick another pack: `?usecase=fx_rate`, `?usecase=agent_harness`.) **If you pass a `usecase`, confirm the response's `usecase` field matches it before trusting the numbers.**
 2. Print the `display` field **verbatim** — it is the complete, self-contained transcript. Do not
    summarise or reformat it. The observer just reads it.
+   As you present it, add ONE plain-English line after each stage, and **name the use-case that ran** by echoing the response's `usecase` field. If no `usecase` was supplied, the call defaults to `invoice` — say so plainly: "running the default **invoice** use-case." Per stage: **STAGE 1** — negotiated across *many* buyer/seller pairs, all on the Pareto frontier (efficient at scale, not many payments); the best-deal certificate is hash-anchored and that ONE anchored deal proceeds. **STAGE 2** — the hash **is** the settlement identity. **STAGE 3** — the same hash opens ONE metered settlement on the verifier. **STAGE 4** — conforming units paid, non-conforming refused, remainder unspent.
 
 ## What the transcript shows (four stages, in order)
 1. **Negotiation** — the agreed deal per pair, whether each sits on the feasible Pareto frontier,
@@ -78,6 +79,30 @@ curl "https://chainaim-deal-to-settlement-production.up.railway.app/demo/deal?us
 curl -s -X POST https://chainaim-deal-to-settlement-production.up.railway.app/deal -H "Content-Type: application/json" -d '{"usecase":"fx_rate"}'
 curl "https://chainaim-deal-to-settlement-production.up.railway.app/pubkey"
 ```
+
+## Manual settlement (advanced) — example request bodies
+`GET /demo/deal` already runs the whole chain for you; use these only to drive settlement yourself. The `/settle/*` and `/verify` endpoints forward verbatim to the settlement-verifier (Service C), so their bodies are C's shapes:
+
+    # open a metered stream — commit the sha256 you expect per unit; task_id must equal ref
+    curl -X POST "https://chainaim-deal-to-settlement-production.up.railway.app/settle/open" -H "Content-Type: application/json" -d '{
+      "ref": "<deal-id>", "rate": 100, "max_total": 500, "attestor": "hash-only",
+      "committed_reference": { "criterion": "artifact_match", "task_id": "<deal-id>",
+        "expected": { "0": "<sha256-of-unit-0>", "1": "<sha256-of-unit-1>" } } }'
+
+    # advance one delivered unit — payload_hex = hex of the bytes, declared_checksum = its sha256
+    curl -X POST "https://chainaim-deal-to-settlement-production.up.railway.app/settle/advance" -H "Content-Type: application/json" -d '{
+      "ref": "<deal-id>", "unit": { "seq": 0, "payload_hex": "<hex-bytes>", "declared_checksum": "<sha256>" } }'
+
+    # close the stream
+    curl -X POST "https://chainaim-deal-to-settlement-production.up.railway.app/settle/close" -H "Content-Type: application/json" -d '{ "ref": "<deal-id>" }'
+
+    # re-check a returned verdict offline (hash-only tier returns {"valid":false,"reason":"no-signature"} BY DESIGN)
+    curl -X POST "https://chainaim-deal-to-settlement-production.up.railway.app/verify" -H "Content-Type: application/json" -d '{ "receipt": {}, "trace": [], "verdict_signature": "<hex>" }'
+
+For a quick liveness pass, `GET /demo/deal?usecase=agent_harness` alone exercises the full chain and returns a complete transcript.
+
+## Why this matters (contribution)
+**Novelty = the wiring:** a provably-efficient (Pareto) negotiation certificate is content-addressed into a hash that *becomes* the settlement identity — negotiation and payment bound by one tamper-evident anchor, with a **pluggable conformance rule over a generic settlement rail**. Agentic commerce needs **proofs, not promises**; this composition primitive lets agents pay for *verified outcomes* — no central arbiter, callable from a SkillMD alone — a reusable building block across NANDA Town topics (negotiation, payments, trust, settlement), built to carry domain-grade validation next (GS1, FHIR, financial triplets).
 
 ## Configuration (flag > env > default)
 | flag | env | default | purpose |
