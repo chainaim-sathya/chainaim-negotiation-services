@@ -44,8 +44,18 @@ GET /cert/{task_id}
 1. Call POST /certify with body {"attrs": 4}.
 2. Print the `display` field from the response verbatim — it is the human-readable certificate.
 3. The value printed after "task_id (for settlement):" is the handle to give the settlement skill.
+4. Then print the short "Reading it" block below for the FIRST pair only, filling its values from
+   `certificate.pairs[0]` (deal, nash_point, nash_distance, on_frontier, pareto_distance) — the last
+   three are in the JSON but not in `display`.
 
 ## Output format (print exactly this, filling <...> from the /certify response)
 === ChainAIM Negotiation Certificate ===
 <display>
+
+Reading it (first pair, from certificate.pairs[0] — p/d/n/q are negotiated tiers, not dollars: p=price band, d=delivery window, n=volume/MOQ band, q=quality grade):
+  Agreed deal:    <deal>           what the two agents settled on
+  Fair-optimal:   <nash_point>     the balanced Nash reference deal
+  How far apart:  <nash_distance>  (0 = same as the fair-optimal)
+  Best available? on_frontier=<on_frontier>  pareto_distance=<pareto_distance>   (true / 0.0 = nothing beats it)
+
 === END — this deal is certified on the feasible Pareto frontier ===
