@@ -1,6 +1,6 @@
 ---
 name: chainaim-deal-to-settlement
-description: Composes a negotiation best-deal certificate, a committed-reference build, and a metered outcome-verified settlement into ONE deal skill. Given a use-case name it runs the whole chain server-side (certify -> commit -> settle) and returns a single human-readable transcript and the agreed deal then settled unit-by-unit against its committed hash.
+description: "Composes a best-deal negotiation certificate, committed-reference build, metered outcome-verified settlement into ONE deal skill (certify -> commit -> settle). Use when one call should negotiate, certify, and settle a deal end-to-end (invoice, fx, agent-harness)."
 ---
 
 # ChainAIM Deal -> Settlement
@@ -46,7 +46,7 @@ public key (`GET /pubkey`) to be added to the verifier's trusted-pubkey allow-li
 
 ## What the transcript shows (four stages, in order)
 1. **Negotiation** — the agreed deal per pair, whether each sits on the feasible Pareto frontier,
-   its `pareto_distance` (0 = optimal, no deal beats it), utilities, and the negotiation verdicts.
+   its `pareto_distance` (0 = optimal, no deal beats it), utilities, and the negotiation verdicts. Deal values (`p`/`d`/`n`/`q`) are ordinal tier indices (price bands, delivery windows, MOQ bands, quality grades) that map to a bracket legend — not raw units or dollars.
 2. **Certificate trust** — the trust tier and the provenance hash (`trace_sha256`) that anchors and
    tamper-evidences the certificate (and doubles as the settlement `task_id`).
 3. **Downstream trigger** — that `task_id` opening a metered settlement on the verifier.

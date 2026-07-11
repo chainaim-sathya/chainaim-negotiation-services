@@ -1,6 +1,6 @@
 ---
 name: invoice-dynamic-discount-settlement
-description: Settles a supplier invoice stream end-to-end, paying only invoice lines whose math matches the agreed dynamic-discount terms; wrong lines are refused, remainder unspent.
+description: "Settles a supplier invoice stream, paying only lines whose net matches the agreed dynamic-discount terms; wrong lines refused, remainder unspent. Use when auto-paying supplier invoices only if the discount math is correct."
 ---
 
 # Invoice Dynamic-Discount Settlement
